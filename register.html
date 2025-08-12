@@ -1,0 +1,9 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<h1>OG TECHMINDS'S UNBOX </h1>
+<form method="POST">
+    {%csrf_token%}
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <button type="submit" > Start Unboxing </button>
+</form>

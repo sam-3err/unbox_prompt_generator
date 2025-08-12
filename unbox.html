@@ -1,0 +1,23 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<h2> WELCOME {{user.name}} (week{{week}})</h2>
+{% if used %}
+    <p>Your Prompt: <strong> {{prompt}} </strong> </p>
+{% else %}
+ <img src="{%static 'images/box_1.png'%}" alt="Mystery Box" id="box-img" ondblclick="unboxNow()"/>
+ <div id="prompt-box" >
+    <p> DOUBLE - CLICK to UNBOX ! </p>
+ </div>
+ <script>
+    function unboxNow(){
+        fetch("/generate_prompt/{{user.id}}/")
+        .then(response=> response.text())
+        .then (data=>{
+            document.getElementById("prompt-box").innerHTML=`Your Prompt :<strong> ${data} </strong>`;
+            document.getElementById("box-img").style.display="none";
+        })
+    }
+ </script>
+ {% endif%}
